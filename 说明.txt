@@ -1,0 +1,81 @@
+影视仓配置 · GitHub 上传包
+==========================================
+用途：把点播 / 直播两套配置托管到 GitHub，拿到 http(s) 直链，
+      彻底绕开影视仓 6.1.9 不识别 file:// 本地路径的问题。
+
+【你的仓库现状（2026-11-14 实测）】
+  用户名 yzz201
+  仓库名 ysc-config       ← 已从 -ysc-config 改名，旧名会自动重定向
+  状态   Public / 默认分支 main / 目前仍是空的（0 个文件）
+  地址   https://github.com/yzz201/ysc-config
+
+  本次 GitHub 授权是 App 授权，实测只有读权限或仓库不在授权范围：
+  创建仓库、写文件都返回 403 Resource not accessible by integration，
+  所以我这边暂时无法自动推送。任选下面一条路完成上传即可。
+
+
+【路线 A · 网页拖拽上传（推荐，约 1 分钟，不依赖任何授权）】
+  1. 打开 https://github.com/yzz201/ysc-config
+     → 点 Add file → Upload files
+  2. 把本目录里【全部文件】拖进上传区
+     （包括隐藏文件 .nojekyll；Windows 需在资源管理器开"显示隐藏项目"）
+  3. 下方填 Commit changes，分支保持 main，点提交
+  4. 完成。用手机打开「我的链接.txt」里第一条 jsDelivr 地址，
+     能看到 {"urls": [ 开头就说明生效了，可以填电视
+
+
+【路线 B · 给我一个临时 PAT，我全自动推送】
+  GitHub → Settings → Developer settings → Personal access tokens
+  → Fine-grained tokens → Generate new token：
+    Repository access：只选 ysc-config 这一个仓库
+    Permissions → Repository permissions → Contents：Read and write
+  把 token 发我，我立刻建提交、验证每条直链，用完你删掉 token 即可。
+
+
+【路线 C · 调整 App 授权后我重推】★ 你想走这条
+  你之前打开的是「仓库级」Settings → GitHub Apps，那里没有权限开关。
+  正确入口是账号级：https://github.com/settings/installations
+  （头像 → Settings → Integrations → Applications → Installed GitHub Apps → Configure）
+  重点是把 Repository access 勾上 ysc-config 或选 All repositories；
+  Permissions 区块通常只能查看、不能改权限级别，别在那里白找。
+  逐步操作、截图对照说明、以及找不到 App 时的判断，全部写在
+  同目录「方案3-正确入口.txt」里。
+  改完回我一声，我一键重推并实测直链。
+
+
+【上传完成后，电视上填这两条】
+
+  点播 →「切换多源仓库」
+  https://cdn.jsdelivr.net/gh/yzz201/ysc-config@main/video.json
+
+  直播 →「直播源地址」
+  https://cdn.jsdelivr.net/gh/yzz201/ysc-config@main/live.txt
+
+  备用：把上面域名换成 raw.githubusercontent.com/yzz201/ysc-config/main/
+  或开启 Pages 后用 https://yzz201.github.io/ysc-config/
+
+
+【文件对应表】
+  video.json          30 条纯净多仓列表 → 「切换多源仓库」  ★主用
+  video_best.json     26 条稳妥版，同上位置
+  video_single.json   单仓格式(24 站点) → 「配置地址」，只填一个框时用
+  cms.json            7 条采集站单仓配置，可选
+  live.txt            58 个台，TVBox 分组格式 → 「直播源地址」 ★主用
+  live.m3u            同上，m3u 版二选一
+  lives.json          标准 lives 结构，想合并进单仓配置时用
+  .nojekyll           禁用 Jekyll，保证 GitHub Pages 原样输出这些文件
+  index.html          链接生成器（已按 ysc-config 填好默认值 + 一键复制）
+  我的链接.txt        全部精确直链、当前状态与验证方法
+  方案3-正确入口.txt  账号级授权的正确点击路径与判断依据
+  说明.txt            本文件
+
+
+【注意事项】
+  · 仓库必须是 Public。私有仓库的 raw / Pages / jsDelivr 都无法匿名读取。
+  · 推荐 jsDelivr：上传即生效，无需开启 Pages。
+  · jsDelivr 有缓存，更新文件后若电视还读旧内容，链接末尾加 ?v=2 即可。
+  · video.json 是 urls 多仓列表，只能填「切换多源仓库」；
+    填进「配置地址」会因找不到 sites 而解析失败。
+  · 这些文件里只有第三方公开影视/直播源的 URL，不含任何账号或隐私；
+    但公开仓库任何人可见，请勿往里放个人信息。
+  · 第三方源的授权与稳定性由源作者负责，建议优先使用正版渠道。

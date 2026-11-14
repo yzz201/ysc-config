@@ -1,0 +1,61 @@
+影视仓 · 我的 GitHub 精确直链
+用户名 yzz201 / 仓库 ysc-config / 分支 main
+============================================================
+※ 仓库已从 -ysc-config 改名为 ysc-config，下面链接都是改名后的最终版，
+  旧名 GitHub 会自动重定向，但电视上请直接填下面这两条。
+
+【当前状态 · 重要】
+  2026-11-14 实测：
+    yzz201/ysc-config  →  200，Public，默认分支 main，size 0（空仓库）
+    文件尚未上传 → 下面链接现在仍返回 404，填到电视会提示"配置获取失败"
+  原因：本次 GitHub 授权是 App 授权，实测建仓/写文件均返回
+        403 Resource not accessible by integration（只读 / 仓库不在授权范围）。
+  文件上传成功后，jsDelivr 与 raw 链接立即生效。
+
+
+【电视上只需要填这两条】★ 推荐 jsDelivr（国内更快、上传即生效）
+
+  点播 → 设置 →「切换多源仓库」
+  https://cdn.jsdelivr.net/gh/yzz201/ysc-config@main/video.json
+
+  直播 → 设置 →「直播源地址」
+  https://cdn.jsdelivr.net/gh/yzz201/ysc-config@main/live.txt
+
+
+【备用线路 · jsDelivr 抽风时换】
+
+  点播：
+    https://raw.githubusercontent.com/yzz201/ysc-config/main/video.json
+    https://yzz201.github.io/ysc-config/video.json
+  直播：
+    https://raw.githubusercontent.com/yzz201/ysc-config/main/live.txt
+    https://yzz201.github.io/ysc-config/live.txt
+
+  GitHub Pages 那条需要去仓库 Settings → Pages → Deploy from branch
+  → main /(root) 手动开启一次，否则 404。
+
+
+【备选文件 · 把上面链接末尾的文件名换掉即可】
+
+  video_best.json     26 条稳妥版，同样填「切换多源仓库」，启动更快
+  video_single.json   单仓格式，填「配置地址」时用（不是「切换多源仓库」）
+  cms.json            7 条采集站，单独当单仓用时填
+  live.m3u            直播 m3u 版，个别版本只认这个
+  lives.json          标准 lives 结构，想合并进单仓配置时用
+
+
+【上传后怎么确认成功】
+  手机或电脑浏览器打开第一条 jsDelivr 链接：
+    看到以 {"urls": [ 开头的 JSON 文本 = 成功，可以填电视了
+    显示 404 / Couldn't find the requested file = 还没上传成功，检查
+      仓库是否 Public、文件名是否一致、分支是不是 main
+
+  jsDelivr 有缓存：改过文件后电视还读旧内容，链接末尾加 ?v=2 强制刷新。
+
+
+【注意】
+  · 仓库必须 Public，私有仓库这三种链接都匿名读不到。
+  · video.json 是 urls 多仓列表，只能填「切换多源仓库」；
+    填进「配置地址」会因找不到 sites 而解析失败。
+  · 这些文件只含第三方公开源的 URL，不含任何账号或隐私。
+  · 改完这两个设置项并验证能出列表、能看央视/卫视后，就可以放心关电脑。

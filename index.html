@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>影视仓配置 · 链接生成</title>
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0;padding:24px;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+     background:#f6f7f9;color:#1c2026}
+@media(prefers-color-scheme:dark){body{background:#15181d;color:#e8eaed}}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:22px;margin:0 0 6px}
+p.sub{color:#6b7280;margin:0 0 22px;font-size:14px}
+.card{background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:18px;margin-bottom:16px}
+@media(prefers-color-scheme:dark){.card{background:#1e2229;border-color:#333944}}
+label{display:block;font-size:13px;color:#6b7280;margin-bottom:5px}
+input{width:100%;padding:9px 11px;border:1px solid #cfd4dc;border-radius:8px;font-size:15px;
+      background:inherit;color:inherit;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+h2{font-size:16px;margin:0 0 12px;padding-bottom:9px;border-bottom:1px solid #e3e6ea}
+.row{display:flex;align-items:center;gap:8px;margin-bottom:9px;flex-wrap:wrap}
+.tag{font-size:11px;padding:2px 7px;border-radius:5px;background:#eef2f7;color:#475569;white-space:nowrap}
+@media(prefers-color-scheme:dark){.tag{background:#2b313b;color:#b9c2cf}}
+.tag.rec{background:#dcfce7;color:#166534}
+@media(prefers-color-scheme:dark){.tag.rec{background:#14532d;color:#bbf7d0}}
+code{flex:1;min-width:220px;font:12.5px/1.5 Consolas,Monaco,monospace;word-break:break-all;
+     background:#f3f5f8;padding:7px 9px;border-radius:6px;display:block}
+@media(prefers-color-scheme:dark){code{background:#262b33}}
+button{padding:6px 11px;border:1px solid #cfd4dc;background:inherit;color:inherit;
+       border-radius:7px;cursor:pointer;font-size:12px;white-space:nowrap}
+button:hover{border-color:#2563eb;color:#2563eb}
+.note{font-size:13px;color:#6b7280;line-height:1.75}
+.note b{color:inherit}
+ul{margin:8px 0 0;padding-left:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>影视仓配置 · 链接生成器</h1>
+  <p class="sub">已按 <b>yzz201 / ysc-config / main</b> 生成精确直链，用户名和仓库名仍可随时修改。</p>
+  <div class="card" style="background:#fffbeb;border-color:#f59e0b">
+    <div class="note" style="color:#92400e">
+      <b>⚠ 链接现在还没生效</b>：仓库已改名为 <code style="display:inline;padding:1px 4px">yzz201/ysc-config</code>，
+      是 Public、分支 main，但<b>里面仍是空的（0 个文件）</b>，所以下面地址目前仍返回 404。
+      把本目录文件上传到该仓库后，jsDelivr / raw 链接立即生效；
+      GitHub Pages 那条还需在 Settings → Pages 开启一次。
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="grid">
+      <div><label>GitHub 用户名（owner）· 已为你填好</label><input id="owner" value="yzz201" autocomplete="off"></div>
+      <div><label>仓库名（repo）</label><input id="repo" value="ysc-config" autocomplete="off"></div>
+    </div>
+    <label>分支</label><input id="branch" value="main" autocomplete="off">
+  </div>
+
+  <div class="card">
+    <h2>视频仓 / 点播 → 设置 →「切换多源仓库」</h2>
+    <div id="vod"></div>
+    <p class="note" style="margin-top:12px">
+      <b>video.json</b> 是 <code style="display:inline;padding:2px 5px">urls</code> 多仓列表，必须填「切换多源仓库」；
+      填进「配置地址」会解析失败。只想填「配置地址」的话，把链接末尾改成 <b>video_single.json</b>（单仓格式）。
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>直播 → 设置 →「直播源地址」</h2>
+    <div id="live"></div>
+    <p class="note" style="margin-top:12px">
+      <b>live.txt</b> 带央视 / 卫视分组，优先用；个别只认 m3u 的版本改用 <b>live.m3u</b>。
+    </p>
+  </div>
+
+  <div class="card note">
+    <b>三种链接怎么选</b>
+    <ul>
+      <li><b>jsDelivr（推荐）</b>：CDN 加速，仓库设为 Public 后无需任何额外设置，上传即生效。</li>
+      <li><b>GitHub Pages</b>：需在仓库 Settings → Pages → Deploy from branch → main / root 开启，首次部署约 1 分钟。</li>
+      <li><b>raw 原生</b>：最直白，但国内电视盒子访问 raw.githubusercontent.com 有时不稳，作为备用。</li>
+    </ul>
+    <div style="margin-top:10px">jsDelivr 有缓存：改了文件后电视可能还读旧内容，在链接末尾加 <code style="display:inline;padding:2px 5px">?v=2</code> 换版本号即可强制刷新。仓库必须是 Public，私有仓库这三种链接都取不到。</div>
+  </div>
+</div>
+
+<script>
+var ITEMS = {
+  vod: [
+    ["jsDelivr · 推荐", "rec", "video.json", "https://cdn.jsdelivr.net/gh/{o}/{r}@{b}/video.json"],
+    ["GitHub Pages", "", "video.json", "https://{o}.github.io/{r}/video.json"],
+    ["raw 原生", "", "video.json", "https://raw.githubusercontent.com/{o}/{r}/{b}/video.json"]
+  ],
+  live: [
+    ["jsDelivr · 推荐", "rec", "live.txt", "https://cdn.jsdelivr.net/gh/{o}/{r}@{b}/live.txt"],
+    ["GitHub Pages", "", "live.txt", "https://{o}.github.io/{r}/live.txt"],
+    ["raw 原生", "", "live.txt", "https://raw.githubusercontent.com/{o}/{r}/{b}/live.txt"]
+  ]
+};
+function vals(){
+  var o=document.getElementById("owner").value.trim()||"<用户名>";
+  var r=document.getElementById("repo").value.trim()||"ysc-config";
+  var b=document.getElementById("branch").value.trim()||"main";
+  return {o:o,r:r,b:b};
+}
+function render(){
+  var v=vals();
+  ["vod","live"].forEach(function(k){
+    var html="";
+    ITEMS[k].forEach(function(it,i){
+      var url=it[3].replace("{o}",v.o).replace("{r}",v.r).replace("{b}",v.b);
+      html+='<div class="row"><span class="tag '+it[1]+'">'+it[0]+'</span>'+
+            '<code id="'+k+i+'">'+url+'</code>'+
+            '<button onclick="cp(\''+k+i+'\')">复制</button></div>';
+    });
+    document.getElementById(k).innerHTML=html;
+  });
+}
+function cp(id){
+  var t=document.getElementById(id).textContent;
+  if(navigator.clipboard){navigator.clipboard.writeText(t).catch(function(){fallback(t)});}
+  else{fallback(t);}
+}
+function fallback(t){
+  var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);
+  a.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(a);
+}
+["owner","repo","branch"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",render);
+});
+render();
+</script>
+</body>
+</html>

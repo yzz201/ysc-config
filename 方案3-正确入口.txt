@@ -1,0 +1,82 @@
+方案 3（改 GitHub 授权）· 正确入口与逐步操作
+============================================================
+
+【你截图那个页面为什么找不到选项】
+  你打开的是「仓库级」设置：
+    仓库 → Settings → Integrations → GitHub Apps
+  这个页面只负责显示"哪些 App 被安装到了这一个仓库上"，
+  **本身没有任何权限开关**，所以找不到 Repository access / Contents。
+
+  页面上那句 "There aren't any GitHub Apps installed on this repository."
+  （本仓库没有安装任何 GitHub App）恰好就是问题所在：
+  授权发生在你创建仓库之前，如果当时选了「Only select repositories」，
+  后来新建的仓库不会自动加进授权范围，于是写文件被拒
+  → 403 Resource not accessible by integration。
+
+
+【正确入口：账号级，不是仓库级】
+  直接打开（最省事，两个都可以试）：
+    https://github.com/settings/installations
+    https://github.com/settings/applications  →  标签 "Installed GitHub Apps"
+
+  或者按 GitHub 官方文档手动点：
+    右上角头像 → Settings → 左侧 "Integrations" 分组 → Applications
+    → 标签 "Installed GitHub Apps" → 对应 App 右侧 "Configure"
+
+  这个页面列出你账号下安装过的所有 App 卡片。
+  仓库级那个页面只列"已获授权访问本仓库的 App"，从那里点 Configure
+  最终也会跳到这个账号级页面；但你截图里是空的，所以没有可点的按钮。
+
+
+【进入 Configure 后，重点改这一处】
+
+  Repository access（仓库访问范围）★ 最可能就是它
+     · 如果显示 "Only select repositories" → 点 "Select repositories"
+       下拉里勾上 ysc-config
+     · 或者直接选 "All repositories"（最省事，以后新建仓库也自动包含）
+     · 点 Save（GitHub 可能要求输一次密码确认）
+
+  为什么之前会漏：授权发生在你创建仓库之前。GitHub 的规则是
+  「App 自己创建的仓库会自动获得授权」，用户手动新建的仓库
+  不会自动加进 "Only select repositories" 列表，所以写文件被拒。
+
+  另一个区块 Permissions 只是"查看权限"用的：
+     · 它会列出 Contents 等权限级别，级别由 App 开发者设定，
+       用户端通常没有下拉可改；若看到 "Approve permissions update"
+       之类的按钮，点一下批准即可
+     · 如果 Contents 显示 Read-only 且确实不能改，说明这个 App
+       只申请了读权限，改仓库范围也没用 → 跳到【找不到 / 改不了怎么办】
+
+
+【改完回来告诉我一声】
+  我会立刻执行一键推送（脚本已备好，目标仓库已切成 ysc-config），
+  把 11 个文件全部提交，然后逐条实测 jsDelivr / raw 直链，
+  确认返回 200 且内容正确后再让你换电视上的地址。
+
+
+【找不到对应 App / 权限改不了怎么办】
+  如果账号级 installations 列表里根本没有 WorkBuddy 或相关 App，
+  说明这个连接器走的是平台侧的 OAuth（GitHub Copilot MCP），
+  权限由 WorkBuddy 平台申请，你在 GitHub 网页端无法改写权限。
+  这时方案 3 不成立，改用下面任一条，链接完全一样：
+
+  方案 A · 网页拖拽（推荐，约 1 分钟，不需要任何授权）
+    打开 https://github.com/yzz201/ysc-config
+    → Add file → Upload files
+    → 把本目录全部 11 个文件拖进去（含隐藏文件 .nojekyll）
+    → Commit changes，分支保持 main
+    → 上传完链接立即生效，用手机打开第一条 jsDelivr 地址验证
+
+  方案 B · 给我一个临时 PAT，我全自动推送
+    GitHub → Settings → Developer settings → Personal access tokens
+    → Fine-grained tokens → Generate new token
+      Repository access：只选 ysc-config
+      Permissions → Repository permissions → Contents：Read and write
+    把 token 发我，我立刻提交 + 实测直链，用完你删掉即可。
+
+
+【补充】
+  · 仓库已改名为 ysc-config，旧名 -ysc-config 会自动重定向；
+    GitHub 网页截图里若还显示旧名，刷新一下即可。
+  · 本次要改的是「写权限」，和仓库 Public/Private 无关，
+    仓库目前已是 Public，这点没问题。
