@@ -1,0 +1,140 @@
+原有 30 条 + 新增接口 · 失效复检报告
+生成时间：2026-11-27 23:31:53
+来源基线：ysc_clean.json（2026-11-14 筛出的 30 条）
+
+检测：每条 3 次请求，记录 HTTP 状态、耗时中位数、内容 MD5 一致性；
+  失效的 CDN / GitHub 代理线路先尝试切换 jsDelivr 或 raw 直连，能救回则替换地址；
+  剔除条件：连不上 / 返回网页或图片 / 空内容 / 接口声明失效 / 含推广验证 / 多次内容不一致。
+  注意：本机家宽与 DNS 会影响结果，判失效不代表电视上一定不可用；
+  原 30 条完整保留在 video_backup.json，随时可回退。
+
+=== 结果 ===
+  原 30 条：有效 30 条，剔除 0 条（其中 12 条靠换线路救回）
+  新增 5 条：有效 5 条，剔除 0 条
+  换线路后同 URL 去重：7 条（原不同 CDN 指向同一份配置，重复加载会拖慢启动）
+  → video.json  28 条（剔失效 + 换快线 + 去重，保持原顺序）
+  → video_fast.json  28 条（同内容最多留 2 条线路，按延迟排序）
+
+### 已剔除（0）
+
+### 保留（本阶段去重后 28 条；后续采集站抽检又剔除 3 条，最终 video.json 为 25 条）
+  - [原] 009 api              0.19s    26950B  JSON
+      http://box.ufuzi.com/tv/qq/短剧频道/api.json
+      判定：自带去广告（ads黑名单 60 条 / 切片规则 35 条）
+  - [原] 013 top98            0.18s    16543B  JSON
+      http://home.jundie.top:81/top98.json
+      判定：自带去广告（ads黑名单 0 条 / 切片规则 9 条）
+  - [原] 014 yosakoi          0.19s    22086B  JSON5
+      http://home.jundie.top:81/TVBox/yosakoi.json
+      判定：自带去广告（ads黑名单 57 条 / 切片规则 0 条）
+  - [原] 016 700sjro44343     0.22s    27529B  JSON
+      https://700sjro44343.vicp.fun/eggp/0211/tv.json
+      判定：自带去广告（ads黑名单 65 条 / 切片规则 22 条）
+  - [原] 017 9280             0.20s    33087B  JSON
+      https://9280.kstore.vip/newwex.json
+      判定：自带去广告（ads黑名单 3 条 / 切片规则 9 条）
+  - [原] 022 GH-box@main      0.76s    57874B  JSON5  ↻ 统一到 cdn.jsdelivr.net（去掉代理层）
+      https://cdn.jsdelivr.net/gh/liu673cn/box@main/m.json
+      判定：自带去广告（ads黑名单 0 条 / 切片规则 11 条）
+      线路对比：cdn.jsdelivr.net 1.52s 同内容
+  - [原] 025 GH-box@main      0.99s    57874B  JSON5  ↻ 统一到 cdn.jsdelivr.net（去掉代理层）
+      https://cdn.jsdelivr.net/gh/liu673cn/box@main/m.json
+      判定：自带去广告（ads黑名单 0 条 / 切片规则 11 条）
+      线路对比：cdn.jsdelivr.net 0.95s 同内容
+  - [原] 027 GH-hanhan8127    0.81s    23457B  JSON5  ↻ 统一到 cdn.jsdelivr.net（去掉代理层）
+      https://cdn.jsdelivr.net/gh/hanhan8127/TVBox@main/hanXC.json
+      判定：自带去广告（ads黑名单 0 条 / 切片规则 11 条）
+      线路对比：raw.githubusercontent.com 0.73s 同内容 | cdn.jsdelivr.net 0.55s 同内容
+  - [原] 028 GH-qist          0.96s    48604B  JSON  ↻ 统一到 cdn.jsdelivr.net（去掉代理层）
+      https://cdn.jsdelivr.net/gh/qist/tvbox@master/jsm.json
+      判定：自带去广告（ads黑名单 118 条 / 切片规则 19 条）
+      线路对比：raw.githubusercontent.com 37.35s 同内容 | cdn.jsdelivr.net 1.10s 同内容
+  - [原] 030 GH-gaotianliuyun   1.21s    51621B  JSON  ↻ 统一到 cdn.jsdelivr.net（去掉代理层）
+      https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/js.json
+      判定：自带去广告（ads黑名单 2 条 / 切片规则 14 条）
+      线路对比：raw.githubusercontent.com 19.09s 同内容 | cdn.jsdelivr.net 0.95s 同内容
+  - [原] 032 GH-qist          1.12s    48604B  JSON  ↻ 统一到 cdn.jsdelivr.net（去掉代理层）
+      https://cdn.jsdelivr.net/gh/qist/tvbox@master/jsm.json
+      判定：自带去广告（ads黑名单 118 条 / 切片规则 19 条）
+      线路对比：raw.githubusercontent.com 28.20s 同内容 | cdn.jsdelivr.net 1.22s 同内容
+  - [原] 033 GH-xyq254245     0.63s    24889B  JSON5  ↻ 统一到 cdn.jsdelivr.net（去掉代理层）
+      https://cdn.jsdelivr.net/gh/xyq254245/xyqonlinerule@main/XYQTVBox.json
+      判定：自带去广告（ads黑名单 58 条 / 切片规则 21 条）
+      线路对比：raw.githubusercontent.com 19.19s 同内容 | cdn.jsdelivr.net 1.39s 同内容
+  - [原] 042 t                0.05s    19961B  JSON5
+      https://jihulab.com/z-blog/xh2/raw/main/t.json
+      判定：自带去广告（ads黑名单 57 条 / 切片规则 6 条）
+  - [原] 044 sbPpDm9G         2.67s     9886B  JSON
+      https://pastebin.com/raw/sbPpDm9G
+      判定：自带去广告（ads黑名单 57 条 / 切片规则 0 条）
+  - [原] 045 GH-m             0.93s    57874B  JSON5
+      https://raw.liucn.cc/box/m.json
+      判定：自带去广告（ads黑名单 0 条 / 切片规则 11 条）
+  - [原] 049 252035           0.43s    18346B  JSON5
+      https://www.252035.xyz/z/FongMi.json
+      判定：自带去广告（ads黑名单 0 条 / 切片规则 1 条）
+  - [原] 064 xhztv            1.53s    44759B  JSON
+      http://xhztv.top/dc/摸鱼儿/api.json
+      判定：自带去广告（ads黑名单 0 条 / 切片规则 12 条）
+  - [原] 065 xhztv            1.71s    26603B  JSON
+      http://xhztv.top/dc/少儿频道/api.json
+      判定：自带去广告（ads黑名单 59 条 / 切片规则 0 条）
+  - [原] 069 xhztv            1.33s    19728B  JSON5
+      http://xhztv.top/xhz
+      判定：自带去广告（ads黑名单 61 条 / 切片规则 15 条）
+  - [原] 082 47               0.10s    33328B  JSON
+      http://47.96.82.41:5188/svip/svip.json
+      判定：自带去广告（ads黑名单 1 条 / 切片规则 14 条）
+  - [原] 085 android          4.54s    25891B  JSON
+      https://android.lushunming.qzz.io/json/index.json
+      判定：自带去广告（ads黑名单 57 条 / 切片规则 0 条）
+  - [原] 090 GH-liu673cn      1.73s    57874B  JSON5  ↻ 统一到 cdn.jsdelivr.net（去掉代理层）
+      https://cdn.jsdelivr.net/gh/liu673cn/box@main/m.json
+      判定：自带去广告（ads黑名单 0 条 / 切片规则 11 条）
+      线路对比：raw.githubusercontent.com 64.63s 同内容 | cdn.jsdelivr.net 1.21s 同内容
+  - [原] 092 GH-maoystv       1.00s    83634B  JSON5  ↻ 统一到 cdn.jsdelivr.net（去掉代理层）
+      https://cdn.jsdelivr.net/gh/maoystv/6@main/001.json
+      判定：自带去广告（ads黑名单 60 条 / 切片规则 30 条）
+      线路对比：cdn.jsdelivr.net 1.33s 同内容
+  - [原] 095 GH-FongMi        0.78s     1634B  JSON  ↻ 统一到 cdn.jsdelivr.net（去掉代理层）
+      https://cdn.jsdelivr.net/gh/FongMi/CatVodSpider@main/json/config.json
+      判定：自带去广告（ads黑名单 2 条 / 切片规则 2 条）
+      线路对比：raw.githubusercontent.com 46.04s 同内容 | cdn.jsdelivr.net 0.62s 同内容
+  - [原] 096 GH-gaotianliuyun   0.77s    19203B  JSON5  ↻ 统一到 cdn.jsdelivr.net（去掉代理层）
+      https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/XYQ.json
+      判定：自带去广告（ads黑名单 58 条 / 切片规则 16 条）
+      线路对比：raw.githubusercontent.com 46.98s 同内容 | cdn.jsdelivr.net 1.38s 同内容
+  - [原] 097 GH-xianyuyimu    0.73s    29706B  JSON  ↻ 统一到 cdn.jsdelivr.net（去掉代理层）
+      https://cdn.jsdelivr.net/gh/xianyuyimu/TVBOX-@main/TVBox/%E4%B8%80%E6%9C%A8%E8%87%AA%E7%94%A8.json
+      判定：自带去广告（ads黑名单 57 条 / 切片规则 0 条）
+      线路对比：raw.githubusercontent.com 54.93s 同内容 | cdn.jsdelivr.net 0.95s 同内容
+  - [原] 008 47               0.09s     6180B  JSON
+      http://47.96.82.41:3/
+  - [原] 050 yingm            0.09s     8737B  JSON
+      https://www.yingm.cc/dm/dm.json
+  - [原] 061 xhztv            0.53s     6832B  JSON
+      http://xhztv.top/dc/动漫频道/api.json
+  - [原] 068 xhztv            1.05s    16491B  JSON
+      http://xhztv.top/dc/小鱼干/api.json
+  - [新] 香雅晴                  0.85s    24889B  JSON5
+      https://cdn.jsdelivr.net/gh/xyq254245/xyqonlinerule@main/XYQTVBox.json
+      判定：自带去广告（ads黑名单 58 条 / 切片规则 21 条）
+  - [新] 分享者                  1.36s    83634B  JSON5
+      https://cdn.jsdelivr.net/gh/maoystv/6@main/001.json
+      判定：自带去广告（ads黑名单 60 条 / 切片规则 30 条）
+  - [新] 老刘备                  1.13s    57874B  JSON5
+      https://cdn.jsdelivr.net/gh/liu673cn/box@main/m.json
+      判定：自带去广告（ads黑名单 0 条 / 切片规则 11 条）
+  - [新] 摸鱼 fish              0.22s    37089B  JSON
+      https://6800.kstore.vip/fish.json
+  - [新] 高天流云                 0.97s    51621B  JSON
+      https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/js.json
+      判定：自带去广告（ads黑名单 2 条 / 切片规则 14 条）
+
+=== 使用 ===
+  主用（同名覆盖，电视不用改地址）
+    https://cdn.jsdelivr.net/gh/yzz201/ysc-config@main/video.json
+  精简提速版（想少加载几条重复的就用它）
+    https://cdn.jsdelivr.net/gh/yzz201/ysc-config@main/video_fast.json
+  回退原 30 条
+    https://cdn.jsdelivr.net/gh/yzz201/ysc-config@main/video_backup.json

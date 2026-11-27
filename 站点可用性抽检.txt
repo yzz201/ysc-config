@@ -1,0 +1,107 @@
+配置内采集站（资源站）可用性抽检
+生成时间：2026-11-27 23:36:55
+
+为什么做这一层：配置 URL 返回 200 只说明清单还在，
+里面的采集站可能已经全挂，电视上表现就是「点进去没资源」——这才是通常说的失效。
+
+方法：每份配置按不同域名抽最多 3 个 http 型 api 做 GET，
+  2xx/3xx 有响应体、或 401/403/405/429（服务器活着，只是拒绝匿名 GET）都算通；
+  失败会重试一次（超时 10s）；csp_/jar 型站点需要 spider，无法静态探测，标 SKIP。
+  只有「至少 2 个不同域名样本且全部连不上」才判全挂，避免单次 DNS/超时误杀。
+  注意：部分 CMS 接口需带参数或 POST，此处只判链路连通，不是播放可用性保证；
+  本机 DNS/家宽差异可能造成误判，剔除前的完整版保存在 video_换线去重版.json。
+
+结果：全通 3 份 | 部分可用 9 份 | 全挂/配置失败 3 份 | 无法抽检 13 份
+  → 剔除 3 份，video.json 由 28 条变为 25 条
+
+### 已剔除（采集站全挂或配置拉取失败）（3）
+  - 014 yosakoi  |  sites 49 | 抽检 2 个 | 通 0
+      http://home.jundie.top:81/TVBox/yosakoi.json
+      www.200121.com URLError 0.0s | appimg.ssxmall.cn URLError 10.0s
+  - 097 GH-xianyuyimu  |  sites 69 | 抽检 3 个 | 通 0
+      https://cdn.jsdelivr.net/gh/xianyuyimu/TVBOX-@main/TVBox/%E4%B8%80%E6%9C%A8%E8%87%AA%E7%94%A8.json
+      t4.xn--sss604efuw.ml URLError 0.0s | ghproxy.com URLError 10.0s | drpy.ganggang.live URLError 10.0s
+  - 027 GH-hanhan8127  |  sites 43 | 抽检 3 个 | 通 0
+      https://cdn.jsdelivr.net/gh/hanhan8127/TVBox@main/hanXC.json
+      zy.xmm.hk URLError 0.0s | weixine.net URLError 2.0s | raw.bgithub.xyz URLError 12.2s
+
+### 部分可用（1/3 通，建议观察）（9）
+  - 008 47  |  sites 24 | 抽检 3 个 | 通 1
+      http://47.96.82.41:3/
+      api.niuniuzy.me OK 1.8s | caiji.dyttzyapi.com URLError 20.0s | bfzyapi.com URLError 20.0s
+  - 082 47  |  sites 18 | 抽检 1 个 | 通 0
+      http://47.96.82.41:5188/svip/svip.json
+      7.qqqtv.top URLError 10.0s
+  - 049 252035  |  sites 43 | 抽检 3 个 | 通 1
+      https://www.252035.xyz/z/FongMi.json
+      caiji.dbzy.tv URLError 0.0s | 360zy.com OK 0.7s | cj.ffzyapi.com URLError 12.2s
+  - 033 GH-xyq254245  |  sites 48 | 抽检 1 个 | 通 0
+      https://cdn.jsdelivr.net/gh/xyq254245/xyqonlinerule@main/XYQTVBox.json
+      api.yzzy-api.com URLError 20.0s
+  - 022 GH-box@main  |  sites 234 | 抽检 3 个 | 通 1
+      https://cdn.jsdelivr.net/gh/liu673cn/box@main/m.json
+      c.小胡.icu URLError 0.2s | taopianapi.com OK 6.5s | suoniapi.com URLError 20.0s
+  - 045 GH-m  |  sites 234 | 抽检 3 个 | 通 1
+      https://raw.liucn.cc/box/m.json
+      c.小胡.icu URLError 0.0s | taopianapi.com OK 11.1s | suoniapi.com URLError 20.0s
+  - 028 GH-qist  |  sites 161 | 抽检 3 个 | 通 1
+      https://cdn.jsdelivr.net/gh/qist/tvbox@master/jsm.json
+      tyyszy.com OK 4.9s | cj.lziapi.com URLError 13.7s | caiji.dyttzyapi.com URLError 20.0s
+  - 092 GH-maoystv  |  sites 168 | 抽检 3 个 | 通 1
+      https://cdn.jsdelivr.net/gh/maoystv/6@main/001.json
+      120.53.102.254 HTTP404 0.0s | kk.666888.club URLError 0.0s | gh-proxy.com OK 4.5s
+  - 068 xhztv  |  sites 49 | 抽检 1 个 | 通 0
+      http://xhztv.top/dc/小鱼干/api.json
+      gitee.com HTTP404 0.1s
+
+### 全通（3）
+  - 013 top98  |  sites 24 | 抽检 1 个 | 通 1
+      http://home.jundie.top:81/top98.json
+      home.jundie.top OK 0.1s
+  - 016 700sjro44343  |  sites 33 | 抽检 1 个 | 通 1
+      https://700sjro44343.vicp.fun/eggp/0211/tv.json
+      ffzy5.tv OK 0.4s
+  - 069 xhztv  |  sites 54 | 抽检 1 个 | 通 1
+      http://xhztv.top/xhz
+      xhztv.top OK 3.9s
+
+### 无法抽检（加密 / 仅 csp_jar 型）（13）
+  - 042 t  |  sites 72 | 抽检 0 个 | 通 0
+      https://jihulab.com/z-blog/xh2/raw/main/t.json
+      sites 均为 csp_/jar 型，无 http 采集站可抽检
+  - 050 yingm  |  sites 27 | 抽检 0 个 | 通 0
+      https://www.yingm.cc/dm/dm.json
+      sites 均为 csp_/jar 型，无 http 采集站可抽检
+  - 009 api  |  sites 35 | 抽检 0 个 | 通 0
+      http://box.ufuzi.com/tv/qq/短剧频道/api.json
+      sites 均为 csp_/jar 型，无 http 采集站可抽检
+  - 017 9280  |  sites 95 | 抽检 0 个 | 通 0
+      https://9280.kstore.vip/newwex.json
+      sites 均为 csp_/jar 型，无 http 采集站可抽检
+  - 摸鱼 fish  |  sites 111 | 抽检 0 个 | 通 0
+      https://6800.kstore.vip/fish.json
+      sites 均为 csp_/jar 型，无 http 采集站可抽检
+  - 061 xhztv  |  sites 19 | 抽检 0 个 | 通 0
+      http://xhztv.top/dc/动漫频道/api.json
+      sites 均为 csp_/jar 型，无 http 采集站可抽检
+  - 096 GH-gaotianliuyun  |  sites 49 | 抽检 0 个 | 通 0
+      https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/XYQ.json
+      sites 均为 csp_/jar 型，无 http 采集站可抽检
+  - 095 GH-FongMi  |  sites 3 | 抽检 0 个 | 通 0
+      https://cdn.jsdelivr.net/gh/FongMi/CatVodSpider@main/json/config.json
+      sites 均为 csp_/jar 型，无 http 采集站可抽检
+  - 030 GH-gaotianliuyun  |  sites 298 | 抽检 0 个 | 通 0
+      https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/js.json
+      sites 均为 csp_/jar 型，无 http 采集站可抽检
+  - 064 xhztv  |  sites 115 | 抽检 0 个 | 通 0
+      http://xhztv.top/dc/摸鱼儿/api.json
+      sites 均为 csp_/jar 型，无 http 采集站可抽检
+  - 065 xhztv  |  sites 30 | 抽检 0 个 | 通 0
+      http://xhztv.top/dc/少儿频道/api.json
+      sites 均为 csp_/jar 型，无 http 采集站可抽检
+  - 044 sbPpDm9G  |  sites 19 | 抽检 0 个 | 通 0
+      https://pastebin.com/raw/sbPpDm9G
+      sites 均为 csp_/jar 型，无 http 采集站可抽检
+  - 085 android  |  sites 45 | 抽检 0 个 | 通 0
+      https://android.lushunming.qzz.io/json/index.json
+      sites 均为 csp_/jar 型，无 http 采集站可抽检

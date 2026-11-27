@@ -1,20 +1,17 @@
-影视仓 · 我的 GitHub 精确直链
+影视仓 · 我的 GitHub 精确直链（2026-11-27 最终版）
 用户名 yzz201 / 仓库 ysc-config / 分支 main
 ============================================================
-※ 仓库已从 -ysc-config 改名为 ysc-config，下面链接都是改名后的最终版，
-  旧名 GitHub 会自动重定向，但电视上请直接填下面这两条。
 
-【当前状态 · 重要】
-  2026-11-14 实测：
-    yzz201/ysc-config  →  200，Public，默认分支 main，size 0（空仓库）
-    文件尚未上传 → 下面链接现在仍返回 404，填到电视会提示"配置获取失败"
-  原因：本次 GitHub 授权是 App 授权，实测建仓/写文件均返回
-        403 Resource not accessible by integration（只读 / 仓库不在授权范围）。
-  文件上传成功后，jsDelivr 与 raw 链接立即生效。
+【当前状态】
+  2026-11-14 首次上传 11 个文件，两条主直链实测 200，电视正常使用。
+  2026-11-27 从 wuxierj/TVBox 筛出 8 条干净高速接口，
+             并对原有 30 条做了失效复检 + 换线去重 + 采集站抽检，
+             最终 video.json 为 25 条（同名覆盖上传后生效）。
+  直播文件这次没有改动，仍是 58 台。
+  GitHub App 写权限仍为 403 只读，需网页拖拽上传，详见「本次更新说明.txt」。
 
 
-【电视上只需要填这两条】★ 推荐 jsDelivr（国内更快、上传即生效）
-
+【电视上只需要填这两条】★ 地址没有变，不用改
   点播 → 设置 →「切换多源仓库」
   https://cdn.jsdelivr.net/gh/yzz201/ysc-config@main/video.json
 
@@ -22,35 +19,41 @@
   https://cdn.jsdelivr.net/gh/yzz201/ysc-config@main/live.txt
 
 
+【点播 · 版本选择（换链接末尾的文件名即可）】
+  video.json                 25 条 ★ 当前主用，已剔失效
+  video_换线去重版.json       28 条   只换线去重、未剔采集站，觉得剔多了就换它
+  video_wuxierj.json          8 条    只用本次从 wuxierj/TVBox 筛出的新接口
+  video_backup.json          30 条    11-14 的原版清单，完全回退
+  video_fast.json            28 条    与换线去重版相同，兼容旧链接
+  video_best.json            26 条    稳妥版（自带广告域名黑名单）
+  video_single.json          单仓格式，只能填「配置地址」
+  cms.json                    7 条采集站，单独当单仓用时填
+
+  例：https://cdn.jsdelivr.net/gh/yzz201/ysc-config@main/video_wuxierj.json
+
+
+【直播 · 文件名备选】
+  live.txt             58 台，TVBox txt 格式 ★ 当前主用
+  live.m3u             通用 m3u，个别版本只认这个
+  lives.json           标准 lives 结构，想合并进单仓配置时用
+  订阅地址.txt          公网自动更新订阅，本地流失效时兜底
+
+
 【备用线路 · jsDelivr 抽风时换】
+  点播：https://raw.githubusercontent.com/yzz201/ysc-config/main/video.json
+        https://yzz201.github.io/ysc-config/video.json
+  直播：https://raw.githubusercontent.com/yzz201/ysc-config/main/live.txt
+        https://yzz201.github.io/ysc-config/live.txt
 
-  点播：
-    https://raw.githubusercontent.com/yzz201/ysc-config/main/video.json
-    https://yzz201.github.io/ysc-config/video.json
-  直播：
-    https://raw.githubusercontent.com/yzz201/ysc-config/main/live.txt
-    https://yzz201.github.io/ysc-config/live.txt
-
-  GitHub Pages 那条需要去仓库 Settings → Pages → Deploy from branch
-  → main /(root) 手动开启一次，否则 404。
-
-
-【备选文件 · 把上面链接末尾的文件名换掉即可】
-
-  video_best.json     26 条稳妥版，同样填「切换多源仓库」，启动更快
-  video_single.json   单仓格式，填「配置地址」时用（不是「切换多源仓库」）
-  cms.json            7 条采集站，单独当单仓用时填
-  live.m3u            直播 m3u 版，个别版本只认这个
-  lives.json          标准 lives 结构，想合并进单仓配置时用
+  Pages 那条需在 Settings → Pages → Deploy from branch → main /(root)
+  手动开启一次；raw 本机实测偶发 10~20s 才返回，主用 jsDelivr。
 
 
 【上传后怎么确认成功】
-  手机或电脑浏览器打开第一条 jsDelivr 链接：
-    看到以 {"urls": [ 开头的 JSON 文本 = 成功，可以填电视了
-    显示 404 / Couldn't find the requested file = 还没上传成功，检查
-      仓库是否 Public、文件名是否一致、分支是不是 main
-
-  jsDelivr 有缓存：改过文件后电视还读旧内容，链接末尾加 ?v=2 强制刷新。
+  浏览器打开第一条 jsDelivr 链接：
+    看到以 {"urls": [ 开头的 JSON 文本、且为 25 条 = 成功
+    显示 404 = 还没上传成功，检查仓库是否 Public、文件名、分支是否 main
+  jsDelivr 有缓存：改完文件电视还读旧内容，链接末尾加 ?v=2 强制刷新。
 
 
 【注意】
@@ -58,4 +61,4 @@
   · video.json 是 urls 多仓列表，只能填「切换多源仓库」；
     填进「配置地址」会因找不到 sites 而解析失败。
   · 这些文件只含第三方公开源的 URL，不含任何账号或隐私。
-  · 改完这两个设置项并验证能出列表、能看央视/卫视后，就可以放心关电脑。
+  · 电脑已完全不参与链路：电视直连 GitHub 取清单，再直连公网源。

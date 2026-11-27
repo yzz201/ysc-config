@@ -1,0 +1,74 @@
+影视仓接口更新包 · 2026-11-27（含原有 30 条失效复检）
+来源：https://github.com/wuxierj/TVBox（README 及多仓接口的两层子链接）
+目标仓库：yzz201/ysc-config @ main
+============================================================
+
+【为什么还需要你手动传一次】
+  本轮再次实测 GitHub 写入权限，仍是 403：
+    Resource not accessible by integration
+  即你给的 GitHub App 授权是只读（或授权范围不含本仓库），
+  create_or_update_file / push_files / create_repository 全部被拒。
+  所以我没法远程把文件推进仓库 —— 和上次一样，网页拖拽约 1 分钟即可。
+
+【操作步骤】
+  1. 打开 https://github.com/yzz201/ysc-config
+  2. Add file → Upload files
+  3. 把本目录全部 11 个文件拖进上传区
+     （video.json 会覆盖仓库里的同名旧文件，这是预期行为）
+  4. 分支保持 main，点 Commit changes
+
+  验证：手机浏览器打开
+    https://cdn.jsdelivr.net/gh/yzz201/ysc-config@main/video.json
+  看到 {"urls": [ 开头的文本、且是 25 条，就是成功了。
+
+【电视上不用改地址】
+  video.json 是同名覆盖，你原先填的两条地址都不用动：
+    切换多源仓库  https://cdn.jsdelivr.net/gh/yzz201/ysc-config@main/video.json
+    直播源地址    https://cdn.jsdelivr.net/gh/yzz201/ysc-config@main/live.txt
+  回首页刷新即可。jsDelivr 有缓存，若还是旧的 30 条，
+  在地址末尾加 ?v=2 强制刷新一次。直播文件这次没有改动。
+
+【最终 video.json：25 条】
+  分三层处理，从 30 条原始清单一路收敛：
+
+  第 1 层 · 新接口筛选（接口筛选报告.txt）
+    从 wuxierj/TVBox 的 21 个主接口 + 两层展开的 12 个子接口里，
+    筛出 8 条无广告、无验证、稳定高速的接口，其中 5 条是原清单没有的。
+    剔除 2 条返回 PNG/JPEG（疑似扫码验证）、4 条网页停靠页、
+    7 条超时/404、5 条加密配置。
+
+  第 2 层 · 原有 30 条失效复检（原有条目复检报告.txt）
+    每条 3 次请求。结果：30 条在 HTTP 层当前都能连通，
+    但有 12 条走的是 gh-proxy.com / ghfast.top / gcore.jsdelivr.net
+    这类不稳定代理（电视上常表现为「加载失败」），
+    已统一规范化到 cdn.jsdelivr.net 直链；
+    另有 7 条是同一份配置的不同 CDN 副本，已合并去重。
+    → 35 条收敛为 28 条。
+
+  第 3 层 · 配置内采集站抽检（站点可用性抽检.txt）
+    「配置能打开」不等于「里面资源站还能出片」。
+    每份配置按不同域名抽最多 3 个 http 型采集站做连通探测，
+    只有 2 个以上域名全部连不上才判全挂。
+    → 剔除 3 份（yosakoi / GH-hanhan8127 / GH-xianyuyimu），
+      最终 25 条。
+
+  净变化：30 → +5 新接口 → 28（换线去重）→ 25（剔全挂）。
+
+【文件清单】
+  video.json                 25 条 ★ 主用，同名覆盖，电视无需改地址
+  video_换线去重版.json       28 条   只做换线去重、未剔采集站，可回退
+  video_wuxierj.json          8 条    本次从 wuxierj/TVBox 筛出的精选
+  video_backup.json          30 条    最初的原版清单
+  video_fast.json            28 条    与换线去重版相同，兼容旧链接
+  接口筛选报告.txt                   21+12 个接口的延迟/广告判定/线路对比
+  原有条目复检报告.txt               30 条逐条状态与线路替换记录
+  站点可用性抽检.txt                 采集站连通性抽检与 3 条剔除依据
+  多仓备选.txt                      3 个可整条填写的多仓仓库列表
+  我的链接.txt                      全部直链速查
+
+【如实说明】
+  · 静态检测只看配置文本与链路连通，运行时弹窗、播放线路内嵌广告、
+    加密配置内容、需要 POST/带参数的 CMS 接口都覆盖不到。
+  · 本机家宽与 DNS 会影响探测，判失效不代表电视上一定不可用；
+    任何一层觉得剔多了，换回 video_换线去重版.json 或 video_backup.json 即可。
+  · 第三方公开接口授权与稳定性由源作者负责，建议优先使用正版渠道。

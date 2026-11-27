@@ -1,0 +1,161 @@
+wuxierj/TVBox 接口提取与筛选报告
+来源：https://github.com/wuxierj/TVBox （README.md，5095 B）
+生成时间：2026-11-27 22:58:57（本机直连实测，受家宽/DNS 影响，仅供参考）
+
+README 主接口 21 条 → 多仓展开子接口 12 条 → 共探测 32 条
+检测方法：每接口 2~3 次请求，记录 HTTP 状态、耗时中位数、内容 MD5 一致性；
+  多仓接口按 urls / storeHouse 两种格式展开两层，子接口同样参与检测；
+  GitHub 代理类接口额外比较 代理/raw 直连/jsDelivr 三种线路并取最快；
+  同一配置的多个线路按内容 MD5 去重，只保留延迟最低的一条；
+  广告检测按 TVBox 语义：ads 黑名单、rules 去广告切片、wallpaper、免责声明均不算广告；
+  真正剔除的是：顶层广告投放字段、站点名/弹窗含公众号/加群/扫码/Telegram、验证码/口令/卡密，
+  以及返回 PNG/JPEG 图片的接口（常见于扫码关注/验证页）。
+
+=== 分组统计 ===
+  ★ 可用·干净·稳定高速                      11 条
+  可用但慢（中位 >2s）                       0 条
+  不稳定（有失败或多次内容不一致）                   0 条
+  含广告/推广/验证，剔除                       0 条
+  加密配置，无法静态检测广告（不纳入精选）               5 条
+  返回图片（疑似扫码推广/验证页），剔除                2 条
+  返回网页（接口已变停靠页）                      4 条
+  失效/超时/内容异常                         7 条
+  无法判定                               0 条
+  多仓仓库列表（urls / storeHouse 格式，可单独填「切换多源仓库」）   3 条
+  → 内容去重剔除 3 条重复线路；精选 8 条；
+     与现有 video.json 合并去重后新增 5 条，共 35 条
+  ※ 这是第 1 阶段结果。后续对原有 30 条做了失效复检、线路规范化去重
+    与配置内采集站抽检，最终 video.json 为 25 条，详见
+    「原有条目复检报告.txt」「站点可用性抽检.txt」「本次更新说明.txt」。
+
+### ★ 可用·干净·稳定高速（11）
+  - http://box.ufuzi.com/tv/qq/短剧频道/api.json | 3/3次成功 | 中位 0.189s | 26950B | JSON
+      http://box.ufuzi.com/tv/qq/短剧频道/api.json
+      判定：自带去广告（ads黑名单 60 条 / 切片规则 35 条）
+  - fish.json | 3/3次成功 | 中位 0.321s | 37089B | JSON
+      https://6800.kstore.vip/fish.json
+  - http://home.jundie.top:81/top98.json | 3/3次成功 | 中位 0.572s | 16543B | JSON
+      http://home.jundie.top:81/top98.json
+      判定：自带去广告（ads黑名单 0 条 / 切片规则 9 条）
+  - 🚀无邪┃王二小备用 ↳L2 | 2/2次成功 | 中位 0.617s | 33087B | JSON
+      https://9280.kstore.vip/newwex.json
+      判定：自带去广告（ads黑名单 3 条 / 切片规则 9 条）
+  - https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json | 3/3次成功 | 中位 0.78s | 24889B | JSON5
+      https://cdn.jsdelivr.net/gh/xyq254245/xyqonlinerule@main/XYQTVBox.json
+      判定：自带去广告（ads黑名单 58 条 / 切片规则 21 条）
+      线路对比：cdn.jsdelivr.net 1.04s 24889B 同内容 | gh-proxy.com 1.30s 24889B 同内容
+  - 💎无邪┃香雅晴线路 ↳L2 | 2/2次成功 | 中位 0.819s | 24889B | JSON5
+      https://gh-proxy.org/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json
+      判定：自带去广告（ads黑名单 58 条 / 切片规则 21 条）
+      线路对比：gh-proxy.org 0.93s 24889B 同内容 | cdn.jsdelivr.net 1.29s 24889B 同内容 | raw.githubusercontent.com 10.01s 24889B 同内容
+  - https://ghproxy.net/https://raw.githubusercontent.com/maoystv/6/main/001.json | 3/3次成功 | 中位 1.122s | 83634B | JSON5
+      https://cdn.jsdelivr.net/gh/maoystv/6@main/001.json
+      判定：自带去广告（ads黑名单 60 条 / 切片规则 30 条）
+      线路对比：cdn.jsdelivr.net 1.91s 83634B 同内容 | ghproxy.net 11.96s 83634B 同内容 | raw.githubusercontent.com 28.46s 83634B 同内容
+  - 💎无邪┃老刘备线路 ↳L2 | 2/2次成功 | 中位 1.168s | 57874B | JSON5
+      https://gh-proxy.org/https://raw.githubusercontent.com/liu673cn/box/main/m.json
+      判定：自带去广告（ads黑名单 0 条 / 切片规则 11 条）
+      线路对比：gh-proxy.org 0.86s 57874B 同内容 | cdn.jsdelivr.net 4.15s 57874B 同内容 | raw.githubusercontent.com 10.23s 57874B 同内容
+  - https://ghfast.top/https://raw.githubusercontent.com/liu673cn/box/main/m.json | 3/3次成功 | 中位 1.197s | 57874B | JSON5
+      https://cdn.jsdelivr.net/gh/liu673cn/box@main/m.json
+      判定：自带去广告（ads黑名单 0 条 / 切片规则 11 条）
+      线路对比：cdn.jsdelivr.net 0.95s 57874B 同内容 | ghfast.top 2.39s 57874B 同内容
+  - 💎无邪┃分享者线路 ↳L2 | 2/2次成功 | 中位 1.385s | 83634B | JSON5
+      https://gh-proxy.org/https://raw.githubusercontent.com/maoystv/6/main/001.json
+      判定：自带去广告（ads黑名单 60 条 / 切片规则 30 条）
+      线路对比：gh-proxy.org 1.31s 83634B 同内容 | cdn.jsdelivr.net 2.28s 83634B 同内容
+  - 💎无邪┃高天流云线路 ↳L2 | 2/2次成功 | 中位 1.622s | 51621B | JSON
+      https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/js.json
+      判定：自带去广告（ads黑名单 2 条 / 切片规则 14 条）
+      线路对比：cdn.jsdelivr.net 1.14s 51621B 同内容 | gh-proxy.org 1.67s 51621B 同内容
+
+### 加密配置，无法静态检测广告（不纳入精选）（5）
+  - 备用2 | 3/3次成功 | 中位 2.673s | 25436B | ENCRYPTED
+      http://肥猫.net/tv
+      判定：加密配置（无法静态检测广告）
+  - http://肥猫.net/ | 3/3次成功 | 中位 3.017s | 25436B | ENCRYPTED
+      http://肥猫.net/
+      判定：加密配置（无法静态检测广告）
+  - 🚀无邪┃肥猫线路 ↳L2 | 2/2次成功 | 中位 3.713s | 25436B | ENCRYPTED
+      http://肥猫.net
+      判定：加密配置（无法静态检测广告）
+  - 备用1 | 3/3次成功 | 中位 5.264s | 25436B | ENCRYPTED
+      http://hello.肥猫.net
+      判定：加密配置（无法静态检测广告）
+  - 🚀无邪┃肥猫备用 ↳L2 | 2/2次成功 | 中位 9.094s | 25436B | ENCRYPTED
+      http://hello.肥猫.net/
+      判定：加密配置（无法静态检测广告）
+
+### 返回图片（疑似扫码推广/验证页），剔除（2）
+  - https://jihulab.com/ymz1231/xymz/-/raw/main/ymshaoer | 3/3次成功 | 中位 0.03s | 57932B | IMAGE
+      https://jihulab.com/ymz1231/xymz/-/raw/main/ymshaoer
+      判定：接口返回图片（常见于扫码关注/验证页，非配置）
+  - http://www.饭太硬.net/tv | 3/3次成功 | 中位 0.478s | 18403B | IMAGE
+      http://www.饭太硬.net/tv
+      判定：接口返回图片（常见于扫码关注/验证页，非配置）
+
+### 返回网页（接口已变停靠页）（4）
+  - 💎无邪┃摸鱼线路 ↳L2 | 2/2次成功 | 中位 0.575s | 20274B | WEB
+      http://我不是.摸鱼儿.cc
+      判定：返回网页（非配置）
+  - 🚀无邪┃摸鱼备用 ↳L2 | 2/2次成功 | 中位 0.823s | 17734B | WEB
+      http://fish.y456y.com
+      判定：返回网页（非配置）
+  - 🚀无邪┃饭太硬备用 ↳L2 | 2/2次成功 | 中位 1.853s | 12486B | WEB
+      http://fty.888484.xyz/tv
+      判定：返回网页（非配置）
+  - http://tvbox.王二小放牛娃.top | 2/3次成功 | 中位 7.684s | 20660B | WEB
+      http://tvbox.王二小放牛娃.top
+      判定：返回网页（非配置）
+      错误：URLError
+
+### 失效/超时/内容异常（7）
+  - 小不点 | 0/3次成功 | 中位 —s | 0B | UNKNOWN
+      http://www.小不点.com
+      判定：内容不明（前 40 字: ''）
+      错误：URLError
+  - 装B备用 | 0/3次成功 | 中位 —s | 0B | UNKNOWN
+      https://xn--hiih-wn6lw489o.v.nxog.top/apia.php?id=1
+      判定：内容不明（前 40 字: ''）
+      错误：HTTP404
+  - 饭太硬备用 | 0/3次成功 | 中位 —s | 0B | UNKNOWN
+      http://www.饭太硬.xyz/tv
+      判定：内容不明（前 40 字: ''）
+      错误：URLError
+  - https://xn--zq2ao005e.u.xn--dkw.xn--6qq986b3xl/apia.php?id=1 | 0/3次成功 | 中位 —s | 0B | UNKNOWN
+      https://xn--zq2ao005e.u.xn--dkw.xn--6qq986b3xl/apia.php?id=1
+      判定：内容不明（前 40 字: ''）
+      错误：HTTP404
+  - https://gitlab.com/duomv/dzhipy/-/raw/main/index.json | 0/3次成功 | 中位 —s | 0B | UNKNOWN
+      https://gitlab.com/duomv/dzhipy/-/raw/main/index.json
+      判定：内容不明（前 40 字: ''）
+      错误：HTTP404
+  - wex.json | 0/3次成功 | 中位 —s | 0B | UNKNOWN
+      https://d.kstore.dev/download/9280/wex.json
+      判定：内容不明（前 40 字: ''）
+      错误：URLError
+  - http://我不是.摸鱼儿.top | 0/3次成功 | 中位 —s | 0B | UNKNOWN
+      http://我不是.摸鱼儿.top
+      判定：内容不明（前 40 字: ''）
+      错误：URLError
+
+### 多仓仓库列表（urls / storeHouse 格式，可单独填「切换多源仓库」）（3）
+  - https://gh-proxy.com/https://raw.githubusercontent.com/wxrjck/-YSC-/refs/heads/main/wx.json | 3/3次成功 | 中位 0.542s | 414B | JSON
+      https://cdn.jsdelivr.net/gh/wxrjck/-YSC-@main/wx.json
+      线路对比：cdn.jsdelivr.net 0.93s 414B 同内容 | gh-proxy.com 1.22s 414B 同内容
+  - 💛无邪聚合仓🍭聚合全网🍭 ↳L1 | 2/2次成功 | 中位 0.652s | 1758B | JSON
+      https://cdn.jsdelivr.net/gh/wxrjck/-YSC-@main/jh.txt
+      线路对比：cdn.jsdelivr.net 0.61s 1758B 同内容 | gh-proxy.org 0.89s 1758B 同内容
+  - 💚无邪优选仓🍭热门推荐🍭 ↳L1 | 2/2次成功 | 中位 0.858s | 1318B | JSON
+      https://cdn.jsdelivr.net/gh/wxrjck/-YSC-@main/yx.txt
+      线路对比：cdn.jsdelivr.net 0.51s 1318B 同内容 | gh-proxy.org 1.24s 1318B 同内容 | raw.githubusercontent.com 2.06s 1318B 同内容
+
+=== 使用方式 ===
+  ★ 最终主用  ：https://cdn.jsdelivr.net/gh/yzz201/ysc-config@main/video.json（25 条）
+  仅本次新接口：https://cdn.jsdelivr.net/gh/yzz201/ysc-config@main/video_wuxierj.json
+  剔前完整版  ：https://cdn.jsdelivr.net/gh/yzz201/ysc-config@main/video_换线去重版.json
+  原版回退    ：https://cdn.jsdelivr.net/gh/yzz201/ysc-config@main/video_backup.json
+  多仓列表备选：见 多仓备选.txt（可整条填进「切换多源仓库」）
+
+  注意：静态检测只能看配置文本，运行时弹窗、播放线路内嵌推广、加密配置内容无法覆盖。
+  第三方公开接口授权与稳定性由源作者负责，建议优先使用正版渠道。

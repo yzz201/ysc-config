@@ -1,0 +1,7 @@
+从 wuxierj/TVBox 相关链接里展开出的「多仓仓库列表」
+这些地址本身就是完整的仓库列表（urls / storeHouse 格式），
+可直接填进影视仓「切换多源仓库」，但内部条目质量不受本次筛选控制。
+
+https://gh-proxy.com/https://raw.githubusercontent.com/wxrjck/-YSC-/refs/heads/main/wx.json  |  storeHouse 3 条  |  中位 0.542s  |  https://cdn.jsdelivr.net/gh/wxrjck/-YSC-@main/wx.json
+💛无邪聚合仓🍭聚合全网🍭 ↳L1  |  urls 11 条  |  中位 0.652s  |  https://cdn.jsdelivr.net/gh/wxrjck/-YSC-@main/jh.txt
+💚无邪优选仓🍭热门推荐🍭 ↳L1  |  urls 10 条  |  中位 0.858s  |  https://cdn.jsdelivr.net/gh/wxrjck/-YSC-@main/yx.txt
